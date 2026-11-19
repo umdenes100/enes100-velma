@@ -1,18 +1,20 @@
 <script lang="ts">
-    import Crash from "./missions/t_crash.svelte";
+    // import Crash from "./missions/t_crash.svelte";
     import Data from "./missions/t_data.svelte";
     import Fire from "./missions/t_fire.svelte";
     import Materials from "./missions/t_materials.svelte";
     import Seed from "./missions/t_seed.svelte";
     import Water from "./missions/t_water.svelte";
+    import Hydrogen from "./missions/t_hydrogen.svelte";
 
     let tabs = [
-        { name: "Crash Site Surveying", comp: Crash },
+        // { name: "Crash Site Surveying", comp: Crash },
         { name: "Data Extraction", comp: Data },
         { name: "Fire Suppression", comp: Fire },
         { name: "Materials Identification", comp: Materials },
         { name: "Seed Planting", comp: Seed },
-        { name: "Water Sampling", comp: Water }
+        { name: "Water Sampling", comp: Water },
+        { name: "Hydrogen Energy", comp: Hydrogen }
     ];
 
     let cur = tabs[0];
