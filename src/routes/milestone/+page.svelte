@@ -1,5 +1,22 @@
 <script lang="ts">
     import { onMount } from "svelte";
+
+    // form tabs
+    const DEFAULT_TAB = "MS7";
+
+    const formTabs = [
+        {
+            name: "MS7",
+            src: "https://docs.google.com/forms/d/e/1FAIpQLSc1LyE9eobd1peoyhMzA_UlHdxtSJkHqdUto12z4sXfJ3o67w/viewform?usp=previewembedded=true",
+        },
+        {
+            name: "Showcase",
+            src: "https://docs.google.com/forms/d/e/1FAIpQLScLa_gcyBZPGI5d4YWoShivFquuvOv8a7PYSw69oUCq889nFg/viewform?usp=previewembedded=true",
+        },
+    ];
+
+    let curForm = formTabs.find((t) => t.name === DEFAULT_TAB) ?? formTabs[0];
+
     onMount(() => {
         let mission_type = document.getElementById("mission");
         let click = document.getElementById("randomize");
@@ -136,10 +153,16 @@
         <div id="objectives"></div>
     </div>
     <div class="frame">
+        <div class="tabs">
+            {#each formTabs as tab}
+                <button class:selected={curForm === tab} on:click={() => (curForm = tab)}>
+                    {tab.name}
+                </button>
+            {/each}
+        </div>
         <iframe
-            src="https://docs.google.com/forms/d/e/1FAIpQLSc1LyE9eobd1peoyhMzA_UlHdxtSJkHqdUto12z4sXfJ3o67w/viewform?usp=previewembedded=true"
-            
-            title="plonk"
+            src={curForm.src}
+            title="{curForm.name} form"
             width="100%"
             height="100%"
             frameborder="0"
@@ -201,6 +224,32 @@
     }
     .frame {
         overflow: scroll;
+        display: flex;
+        flex-direction: column;
+    }
+    .frame iframe {
+        flex: 1;
+        min-height: 0;
+    }
+    .tabs {
+        flex-shrink: 0;
+    }
+    .tabs button {
+        cursor: pointer;
+        padding: 0.5rem 1rem;
+        border: 1px solid transparent;
+        margin-bottom: -1px;
+        background-color: #fff;
+        border-bottom-color: #abc;
+        font: inherit;
+        font-size: smaller;
+        color: black;
+    }
+    .tabs button.selected {
+        border-top-right-radius: 8px;
+        border-top-left-radius: 8px;
+        border-top-width: 8px;
+        border-color: #e21833 #abc #fff;
     }
     #randomizer {
         background-color: rgba(255, 255, 255, 0.2);
