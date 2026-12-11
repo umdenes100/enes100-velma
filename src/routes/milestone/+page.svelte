@@ -2,16 +2,16 @@
     import { onMount } from "svelte";
 
     // form tabs
-    const DEFAULT_TAB = "MS7";
+    const DEFAULT_TAB = "Showcase";
 
     const formTabs = [
         {
-            name: "MS7",
-            src: "https://docs.google.com/forms/d/e/1FAIpQLSc1LyE9eobd1peoyhMzA_UlHdxtSJkHqdUto12z4sXfJ3o67w/viewform?usp=previewembedded=true",
-        },
-        {
             name: "Showcase",
             src: "https://docs.google.com/forms/d/e/1FAIpQLScLa_gcyBZPGI5d4YWoShivFquuvOv8a7PYSw69oUCq889nFg/viewform?usp=previewembedded=true",
+        },
+        {
+            name: "MS7",
+            src: "https://docs.google.com/forms/d/e/1FAIpQLSc1LyE9eobd1peoyhMzA_UlHdxtSJkHqdUto12z4sXfJ3o67w/viewform?usp=previewembedded=true",
         },
     ];
 
